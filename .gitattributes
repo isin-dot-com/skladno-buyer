@@ -1,0 +1,5 @@
+* text=auto eol=lf
+*.webp binary
+*.pdf binary
+*.png binary
+src/data/order.json -text

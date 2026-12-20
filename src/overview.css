@@ -1,0 +1,107 @@
+.overview { display: grid; grid-template-columns: minmax(0, 1.72fr) minmax(375px, 1fr); gap: var(--gap) }
+.overview .card { padding: var(--pad); display: flex; flex-direction: column }
+.overview .progress {
+  position: relative; isolation: isolate; overflow: hidden;
+  background: linear-gradient(108deg, #f3f7ff, #e4edff 90%);
+  border-color: #d3e1fc;
+}
+.progress::before {
+  content: ''; position: absolute; inset: 0 0 20% 47%; z-index: -2;
+  background: radial-gradient(circle, #7d9de8 1px, transparent 1.3px) 0 0 / 15px 15px;
+  opacity: .35; mask-image: radial-gradient(ellipse at 70% 22%, black, transparent 74%);
+}
+.illustration { position: absolute; top: 3%; right: 2%; width: 35%; max-width: 248px; z-index: -1 }
+.intro { max-width: 68%; margin-bottom: 26px }
+.intro h2 { font-size: clamp(22px, 2vw, 27px) }
+.intro p, .invoice p { margin-top: 10px; color: #485c79; line-height: 1.5 }
+.intro .text-btn { margin-top: 8px }
+.intro .primary { margin-top: 18px }
+.steps { list-style: none; padding: 0; margin-top: auto; display: flex; justify-content: space-between }
+.steps li {
+  --connector: #c6d5f1;
+  display: grid; justify-items: center; grid-template-rows: 28px auto;
+  position: relative; flex: 1; text-align: center; font-size: 13px;
+  line-height: 1.3; color: #52617a; gap: 9px; font-weight: 500;
+}
+.steps li::before, .steps li::after {
+  content: ''; position: absolute; height: 2px; top: 13px; z-index: -1;
+  width: calc(50% - 21px); background: var(--connector);
+}
+.steps li::before { left: 0 }
+.steps li::after { right: 0 }
+.steps li:first-child::before, .steps li:last-child::after { display: none }
+.steps li.complete, .steps li[aria-current]::before { --connector: var(--blue) }
+.steps .step-number {
+  display: grid; place-items: center; font-weight: 600; width: 28px; height: 28px;
+  border-radius: 50%; border: 1.5px solid #becfed; background: #f7faff;
+}
+.steps .complete .step-number, .steps [aria-current] .step-number { background: var(--blue); border-color: var(--blue); color: white }
+.steps .complete { color: #293d5d }
+.steps [aria-current] { color: var(--accent); font-weight: 650 }
+.steps [aria-current] .step-number { box-shadow: 0 0 0 5px #2656e51b }
+.invoice-top, .invoice-top h2, .badge { display: flex; align-items: center }
+.invoice-top { justify-content: space-between; gap: 6px; flex-wrap: wrap }
+.invoice-top h2 { font-size: 16px; font-weight: 620; gap: .28em; letter-spacing: -.02em }
+.invoice-top svg { color: var(--blue); margin-right: 3px }
+.badge {
+  gap: 6px; min-height: 26px; border-radius: 30px; padding: 4px 10px;
+  font-size: 12px; line-height: 1.35; font-weight: 560; white-space: nowrap;
+}
+.badge::before { content: ''; background: currentColor; width: 6px; height: 6px; border-radius: 50% }
+.unpaid { background: #fff3d8; color: #915705 }
+.unpaid::before { background: #eb970d }
+.paid { background: #dff8ef; color: #047455 }
+.unissued { background: #eff3fb; color: #495e7f }
+.invoice .total, .invoice .no-invoice { display: block; margin-top: 15px; letter-spacing: -.045em; line-height: 1.16 }
+.invoice .total { font-size: 36px; font-weight: 690 }
+.invoice .no-invoice { font-size: 25px; margin-top: 25px }
+.invoice p { margin: 6px 0 18px; font-size: 14px }
+.invoice .download { margin-top: auto; font-size: 15px }
+.download span { padding-left: 9px; border-left: 1px solid #ffffff70; font-size: 12px; line-height: 1.15; font-weight: 500; color: #edf3ff }
+
+@media screen and (max-width: 1080px) {
+  .overview { grid-template-columns: minmax(0, 1fr) 354px }
+  .invoice-top h2 { font-size: 15px }
+  .intro { max-width: 73%; margin-bottom: 20px }
+  .illustration { right: 0; width: 31%; top: 8% }
+  .steps li { font-size: 12px }
+}
+@media screen and (max-width: 880px) {
+  .overview { grid-template-columns: 1fr }
+  .overview .invoice { display: grid; grid-template-columns: 1fr 240px; align-items: center; gap: 8px 20px }
+  .invoice .download { grid-column: 2; grid-row: 1/4; margin: 0 }
+  .invoice-top { justify-content: flex-start; gap: 12px }
+  .invoice .total, .invoice .no-invoice, .invoice p { margin: 0 }
+  .illustration { top: 0; max-width: 216px }
+  .intro { max-width: 67% }
+  .steps li { font-size: 13px }
+}
+@media screen and (max-width: 650px) {
+  .overview .invoice { display: flex; gap: 0; align-items: stretch }
+  .invoice-top { gap: 6px; justify-content: space-between }
+  .invoice-top h2 { font-size: 14px }
+  .invoice .total { font-size: 30px; margin: 12px 0 4px }
+  .invoice .no-invoice { margin: 12px 0 6px; font-size: 20px }
+  .invoice p, .intro p { font-size: 14px }
+  .invoice .download { margin-top: 15px }
+  .intro { max-width: 100%; margin-bottom: 19px }
+  .intro h2 { font-size: 21px; max-width: 68%; min-height: 51px; text-wrap: balance; align-content: center }
+  .intro p { margin-top: 14px; max-width: 92% }
+  .illustration { top: 5px; right: 2px; width: 30%; max-width: 119px }
+  .steps { margin-inline: -12px }
+  .steps li { font-size: 11px; gap: 8px; line-height: 1.22; grid-template-rows: 24px auto }
+  .steps .step-number { width: 24px; height: 24px; font-size: 12px }
+  .steps li::before, .steps li::after { top: 11px; width: calc(50% - 18px) }
+}
+@media screen and (max-width: 445px) {
+  .steps .extended { display: none }
+  .steps li:nth-child(-n+2) { flex: .78 }
+}
+@media screen and (max-width: 365px) {
+  .overview .card { padding: 15px 13px }
+  .steps { margin-inline: -10px }
+  .steps li { font-size: 10px; letter-spacing: -.025em }
+  .invoice-top h2 { font-size: 13px }
+  .invoice-top svg { display: none }
+  .badge { font-size: 11px; padding: 3px 7px }
+}

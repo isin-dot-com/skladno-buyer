@@ -1,0 +1,22 @@
+@page { size: A4 portrait; margin: 12mm }
+@media print {
+  :root { background: white; font-size: 10pt; --pad: 10px; --gap: 12px; --width: 100% }
+  .masthead, .tools, .copy, .primary, .text-btn, .steps, .illustration, .progress::before,
+  .filters, .search, .empty, dialog, #scenarios, .offer img, .offer .pair { display: none !important }
+  .heading { margin: 0 0 6px }
+  .print-only { display: block; margin-bottom: 12px; font-size: 9pt }
+  .card, .overview .progress { background: white; box-shadow: none; border-radius: 6px }
+  .overview { grid-template-columns: 1fr 1fr }
+  .intro { max-width: none; margin: 0 }
+  h1 { font-size: 18pt }
+  .intro h2, .items-top h2, .invoice .total { font-size: 13pt; margin-top: 0 }
+  .intro p, .invoice p, .invoice-top h2, .invoice .badge { margin: 2px 0; font-size: 9pt; padding: 0 }
+  .items-top, .bottom-line { padding: 8px 12px }
+  td, th { font-size: 8pt; padding: 6px 3px; line-height: 1.25; border-color: #c9d4e5 }
+  .offer small, th span, .footer { font-size: 7pt }
+  .requested { padding-inline: 3px }
+  .eta { padding-inline: 10px 3px }
+  .not-priced small { padding-left: 0 }
+  tr, .bottom-line { break-inside: avoid }
+  .footer { padding: 8px 0 }
+}
