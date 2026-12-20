@@ -33,9 +33,12 @@ jobs:
         run: |
           docker build -t skladno:check .
           docker run --rm -d --name skladno-check -p 127.0.0.1:8080:8080 skladno:check
-          trap 'docker stop skladno-check' EXIT
-          curl --retry 5 --retry-connrefused -fsS http://127.0.0.1:8080/ | grep -q '<title>'
-          curl -fsS http://127.0.0.1:8080/materials/invoice-demo.pdf | cmp - public/materials/invoice-demo.pdf
+          trap 'docker logs skladno-check; docker stop skladno-check' EXIT
+          curl --retry 8 --retry-all-errors --retry-delay 1 --max-time 5 -fsS \
+            http://127.0.0.1:8080/ -o "$RUNNER_TEMP/index.html"
+          cmp "$RUNNER_TEMP/index.html" dist/index.html
+          curl -fsS http://127.0.0.1:8080/materials/invoice-demo.pdf -o "$RUNNER_TEMP/invoice.pdf"
+          cmp "$RUNNER_TEMP/invoice.pdf" public/materials/invoice-demo.pdf
       - uses: actions/upload-pages-artifact@v3
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         with:
